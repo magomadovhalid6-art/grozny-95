@@ -1,6 +1,6 @@
 # Грозный 95
 
-**[Играть на GitHub Pages](https://magomadovhalid6-art.github.io/grozny-95/)**
+**[Играть на GitHub Pages](https://magomadovhalid6-art.github.io/grozny-95/)** · [Запасная ссылка](https://grozny95-drive.surprisingsage8.chatgpt.site/)
 
 Сборка 0.2.0 для Safari на iPhone и настольных браузеров с WebGL 2. Игра и все ресурсы работают с одного сервера. Для игры не нужны внешние API, аккаунты или подключение к картографическим сервисам.
 
