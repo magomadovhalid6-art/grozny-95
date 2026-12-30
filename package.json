@@ -1,0 +1,16 @@
+{
+  "name": "grozny-95",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0 --directory dist",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "6.0.0",
+    "@fontsource/russo-one": "6.0.0",
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
+  }
+}

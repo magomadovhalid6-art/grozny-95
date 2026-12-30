@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Грозный 95 • Зимний заезд</title>
+<style>/*CSS*/</style></head>
+<body>
+<canvas id="scene"></canvas><canvas id="inside" hidden></canvas><div id="shade"></div>
+<div id="hud">
+ <div class="brand"><svg viewBox="0 0 56 34"><path fill="#50f8fb" d="M12 0H29L23 11H6ZM6 11H23L17 22H0ZM34 0H56L50 11H28ZM23 11H40L34 22H17ZM34 22H46L40 33H28Z"/></svg><div><h1>ГРОЗНЫЙ</h1><div id="street">Проспект Путина</div></div></div>
+ <div id="buttons">
+ <button id="swap" title="Сменить машину · V" aria-label="Сменить машину"><svg viewBox="0 0 24 24"><path d="M3 11l2.5-6h13l2.5 6v7H3zM3 11h18M3 18v2m18-2v2M6 14.5h2m8 0h2"/></svg></button>
+ <button id="light" title="Время суток · T" aria-label="Время суток"><svg viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 14a6 6 0 0 1 12 0M12 2v3M2 13h1m18 0h1M5 5l1.5 2m12.5-2-1.5 2"/></svg></button>
+ <button id="sound" title="Звук · B" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 10l5 5m-5 0 5-5"/></svg></button>
+ <button id="view" title="Камера · C" aria-label="Камера"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+ <button id="pause" title="Пауза · Esc" aria-label="Пауза"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+ </div>
+ <button id="radar" title="Карта · M" aria-label="Карта"><canvas id="mini" width="430" height="430"></canvas></button>
+ <div id="instructions"><span><b>W</b><b>A</b><b>S</b><b>D</b> Ехать</span><span><b>Пробел</b> Ручник</span><span><b>C</b> Камера</span><span><b>M</b> Карта</span></div>
+ <div id="gauge"><canvas id="arc" width="600" height="280"></canvas><div class="digits"><strong id="speed">000</strong><small>км/ч</small><em id="gear">N</em></div><div id="model">ВАЗ-2107</div></div>
+ <div id="touch">
+ <div class="steer"><button data-key="left" aria-label="Налево"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><button data-key="right" aria-label="Направо"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+ <div class="pedals"><button data-key="hand" aria-label="Ручник">Ручник</button><button data-key="down" aria-label="Тормоз и задний ход">Тормоз</button><button data-key="up" aria-label="Газ">Газ</button></div></div>
+ <div id="toast" role="status"></div><div id="event" hidden></div><div id="drift"></div>
+</div>
+<div id="panel" hidden>
+ <section id="mainmenu">
+ <h2>Пауза</h2><p id="stat"></p>
+ <div class="menu"><button class="primary resume">Продолжить</button><button id="openMap">Карта города</button><button id="race">Спринт по проспекту</button><button id="back">Вернуть на дорогу</button><button id="quality"></button><button id="toggleTouch"></button><button id="park">Осмотр машины</button><button id="flakes"></button></div>
+ <p class="help">WASD или стрелки — ехать, пробел — ручник, R — вернуть машину, C — камера, V — сменить авто, T — время суток, B — звук, M — карта. Потяни экран, чтобы осмотреть машину.</p>
+ <p class="mobileHelp">Удерживай тормоз для заднего хода. Коснись мини-карты, чтобы переместиться. Потяни экран для обзора.</p>
+ <div class="credit">ВАЗ-2107 © <a href="https://sketchfab.com/3d-models/lada-2107-55bd23c141284e758e4eacc01df14037" target="_blank" rel="noopener">Aslan</a> (CC BY 4.0) · Дороги и здания © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="map.json" download>Данные ODbL</a> · <a href="credits.txt" target="_blank" rel="noopener">Лицензии</a></div>
+ </section>
+ <section id="atlas" hidden>
+ <div><h2>Грозный</h2><p>Коснись дороги на карте или выбери место старта.</p><div id="places"></div><button class="primary resume">Продолжить</button></div>
+ <div class="mapBox"><canvas id="big" width="1300" height="1000"></canvas><div class="credit">© OpenStreetMap · ODbL &nbsp; / &nbsp; Лесное кольцо — вымышленная трасса</div></div>
+ </section>
+</div>
+<div id="load"><h1>ГРОЗНЫЙ <i>95</i></h1><p>Загрузка города…</p></div>
+<script>/*JS*/</script></body></html>
